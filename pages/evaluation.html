@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation | VAP Care Pathway</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <img src="../images/auplogo-transparent.png" alt="School Logo">
+        <div class="brand-text">
+            <h2>VAP Care Pathway</h2>
+            <p>Clinical Learning System</p>
+        </div>
+    </div>
+    <a href="../index.html" class="home-button">🏠 Home</a>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>MAIN MENU</h3>
+        <nav>
+            <a href="../index.html">Dashboard</a>
+            <a href="patient.html">Patient Information</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="diagnostics.html">Diagnostics</a>
+            <a href="pathway.html">Clinical Pathway</a>
+            <a href="treatment.html">Treatment</a>
+            <a href="evaluation.html" class="active">Evaluation</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <h1>Patient Evaluation</h1>
+        <p>Evaluate the patient's response to interventions and monitor progress over time.</p>
+
+        <div class="treatment-notice">
+            <strong>Clinical Reminder</strong>
+            <p>
+                Evaluation findings must be based on actual patient assessments,
+                available results, and documented responses. Do not assume
+                improvement without supporting evidence.
+            </p>
+        </div>
+
+        <form id="evaluationForm">
+
+            <section class="form-section">
+                <h2>1. Respiratory Status</h2>
+
+                <div class="form-group">
+                    <label for="oxygenation">Oxygenation Status</label>
+                    <select id="oxygenation" name="oxygenation">
+                        <option value="">Select status</option>
+                        <option>Improved</option>
+                        <option>Unchanged</option>
+                        <option>Worsened</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="breathSounds">Breath Sounds</label>
+                    <select id="breathSounds" name="breathSounds">
+                        <option value="">Select findings</option>
+                        <option>Improved</option>
+                        <option>Unchanged</option>
+                        <option>Worsened</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="secretions">Respiratory Secretions</label>
+                    <select id="secretions" name="secretions">
+                        <option value="">Select findings</option>
+                        <option>Decreased</option>
+                        <option>Unchanged</option>
+                        <option>Increased</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>2. Vital Signs and Infection Indicators</h2>
+
+                <div class="form-group">
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" id="temperature" name="temperature"
+                           step="0.1" placeholder="Enter temperature">
+                </div>
+
+                <div class="form-group">
+                    <label for="spo2">Oxygen Saturation (%)</label>
+                    <input type="number" id="spo2" name="spo2"
+                           min="0" max="100" placeholder="Enter SpO2">
+                </div>
+
+                <div class="form-group">
+                    <label for="infectionSigns">Signs of Infection</label>
+                    <select id="infectionSigns" name="infectionSigns">
+                        <option value="">Select findings</option>
+                        <option>Improved</option>
+                        <option>Unchanged</option>
+                        <option>Worsened</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>3. Response to Interventions</h2>
+
+                <div class="form-group">
+                    <label for="airwayClearance">Airway Clearance</label>
+                    <select id="airwayClearance" name="airwayClearance">
+                        <option value="">Select status</option>
+                        <option>Effective</option>
+                        <option>Partially Effective</option>
+                        <option>Ineffective</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientResponse">Overall Patient Response</label>
+                    <select id="patientResponse" name="patientResponse">
+                        <option value="">Select response</option>
+                        <option>Improved</option>
+                        <option>Partially Improved</option>
+                        <option>No Improvement</option>
+                        <option>Deteriorated</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="evaluationNotes">Evaluation Notes</label>
+                    <textarea id="evaluationNotes" name="evaluationNotes"
+                              rows="5"
+                              placeholder="Document actual findings and patient response..."></textarea>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>4. Overall Evaluation</h2>
+
+                <div class="form-group">
+                    <label for="overallEvaluation">Goal Achievement</label>
+                    <select id="overallEvaluation" name="overallEvaluation">
+                        <option value="">Select evaluation</option>
+                        <option>Goal Met</option>
+                        <option>Goal Partially Met</option>
+                        <option>Goal Not Met</option>
+                    </select>
+                </div>
+
+                <button type="submit">Save Evaluation</button>
+                <button type="reset" class="clear-button">Clear Form</button>
+            </section>
+
+        </form>
+
+    </main>
+</div>
+
+<script>
+document.getElementById("evaluationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Evaluation recorded for this session.");
+});
+</script>
+</body>
+</html>

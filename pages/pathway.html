@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Pathway | VAP Care Pathway</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <img src="../images/auplogo-transparent.png" alt="School Logo">
+            <div class="brand-text">
+                <h2>VAP Care Pathway</h2>
+                <p>Clinical Learning System</p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="home-button">
+            🏠 Home
+        </a>
+    </header>
+
+    <main class="content">
+
+
+<section class="form-section" id="currentPatientSummary">
+    <h2>Selected Patient</h2>
+    <p id="patientSummaryMessage">
+        Loading patient information...
+    </p>
+</section>
+
+
+<section class="form-section" id="automaticPathway">
+    <h2>Automatically Selected Pathway</h2>
+
+    <h3 id="selectedPathwayTitle">
+        Waiting for patient information...
+    </h3>
+
+    <p id="selectedPathwayDescription">
+        Save or select a patient to determine the appropriate age group.
+    </p>
+
+    <p id="neonatalNotice" hidden>
+        Reminder: Age entered in years cannot reliably distinguish
+        a neonate (0–28 days) from an older infant. Confirm the
+        patient's age in days and location when reviewing surveillance eligibility.
+    </p>
+</section>
+
+
+
+<section class="form-section" id="ventilatorEligibility">
+    <h2>Ventilator Eligibility Screening</h2>
+
+    <p>
+        Enter the suspected event date and confirm whether
+        the patient was still mechanically ventilated.
+    </p>
+
+    <div class="form-group">
+        <label for="eventDate">Date of Suspected Event</label>
+        <input type="date" id="eventDate">
+    </div>
+
+    <div class="form-group">
+        <label for="ventOnEventDate">
+            Was the ventilator in place on the event date?
+        </label>
+        <select id="ventOnEventDate">
+            <option value="">Select an answer</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="ventDayBefore">
+            Was the ventilator in place the day before the event?
+        </label>
+        <select id="ventDayBefore">
+            <option value="">Select an answer</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+    </div>
+
+    <button type="button"
+        id="checkVentilatorEligibility"
+        class="check-eligibility-btn">
+    Check Eligibility
+</button>
+
+    <div id="ventilatorEligibilityResult"
+         class="pathway-result"
+         aria-live="polite">
+        <h3>Eligibility Result</h3>
+        <p>Complete the fields to check ventilator timing.</p>
+    </div>
+</section>
+
+
+        <h1>Clinical Pathway</h1>
+        <p>
+            Explore the CDC/NHSN pneumonia surveillance criteria
+            for mechanically ventilated patients.
+        </p>
+
+        <section class="form-section">
+            <h2>About the Clinical Pathway</h2>
+            <p>
+                This pathway provides a learning guide for evaluating
+                pneumonia surveillance criteria using the CDC/NHSN
+                Patient Safety Component Manual.
+            </p>
+            <p>
+                Select the appropriate flow diagram based on the
+                patient's age and the criteria being evaluated.
+            </p>
+        </section>
+
+        <h2 class="pathway-heading">Select a Pathway</h2>
+
+        <section class="pathway-cards">
+
+            <div class="pathway-card">
+                <div class="pathway-icon">🫁</div>
+
+                <h3>Figure 1: Any Age</h3>
+
+                <p>
+                    Pneumonia Flow Diagram for Patients of Any Age.
+                    This is the general pathway.
+                </p>
+
+                <a href="#any-age" class="pathway-button">
+                    Explore Pathway
+                </a>
+            </div>
+
+            <div class="pathway-card">
+                <div class="pathway-icon">👶</div>
+
+                <h3>Figure 2: Infants and Children</h3>
+
+                <p>
+                    Alternative pneumonia criteria for infants
+                    and children.
+                </p>
+
+                <a href="#pediatric" class="pathway-button">
+                    Explore Pathway
+                </a>
+            </div>
+
+        </section>
+
+        <section class="form-section" id="any-age">
+            <h2>Figure 1: Pneumonia Flow Diagram for Patients of Any Age</h2>
+
+            <p>
+                This flow diagram presents the general pneumonia
+                surveillance criteria for patients of any age.
+            </p>
+
+            <ul>
+                <li>Review eligible chest imaging evidence.</li>
+                <li>Evaluate signs and symptoms.</li>
+                <li>Review applicable laboratory criteria.</li>
+                <li>Refer to the PNU1, PNU2, and PNU3 definitions.</li>
+            </ul>
+
+            <p class="pathway-note">
+                All required criteria and applicable footnotes
+                must be reviewed before assigning a surveillance classification.
+            </p>
+        </section>
+
+        <section class="form-section" id="pediatric">
+            <h2>Figure 2: Alternative Criteria for Infants and Children</h2>
+
+            <p>
+                This pathway presents alternative clinical criteria
+                for the following age groups:
+            </p>
+
+            <ul>
+                <li>Infants: 1 year old or younger.</li>
+                <li>Children: older than 1 year up to 12 years old.</li>
+            </ul>
+
+            <p class="pathway-note">
+                These are alternative criteria within the CDC/NHSN
+                pneumonia surveillance framework.
+            </p>
+        </section>
+
+        <section class="form-section">
+            <h2>Important Surveillance Reminder</h2>
+
+            <p>
+                CDC/NHSN surveillance criteria are used to determine
+                whether an event meets a standardized surveillance
+                definition. They are not a substitute for clinical
+                diagnosis or treatment decisions.
+            </p>
+        </section>
+
+
+<section class="form-section" id="interactive-pathway">
+
+    <h2>Interactive PNU1 / PNU2 Screening</h2>
+
+    <p>Complete the following based on documented patient findings.</p>
+
+    <div class="form-group">
+        <label for="imagingCriteria">1. Does the patient meet the imaging requirement?</label>
+        <select id="imagingCriteria">
+            <option value="">Select an answer</option>
+            <option value="yes">Yes — qualifying imaging evidence</option>
+            <option value="no">No — imaging requirement not met</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>2. Systemic signs — select all that apply</label>
+
+        <label><input type="checkbox" name="systemic" value="fever"> Fever greater than 38°C</label>
+        <label><input type="checkbox" name="systemic" value="wbc"> Leukopenia or leukocytosis</label>
+        <label><input type="checkbox" name="systemic" value="mental"> Altered mental status without another recognized cause (adult ≥70 years)</label>
+    </div>
+
+    <div class="form-group">
+        <label>3. Respiratory signs and symptoms — select each applicable bullet</label>
+
+        <label><input type="checkbox" name="respiratory" value="secretions"> New or changed purulent sputum, increased secretions, or increased suctioning</label>
+        <label><input type="checkbox" name="respiratory" value="breathing"> Dyspnea, tachypnea, or new/worsening cough</label>
+        <label><input type="checkbox" name="respiratory" value="sounds"> Rales or bronchial breath sounds</label>
+        <label><input type="checkbox" name="respiratory" value="gas"> Worsening gas exchange</label>
+    </div>
+
+    <div class="form-group">
+        <label for="labEvidence">4. Is there qualifying laboratory evidence for PNU2?</label>
+        <select id="labEvidence">
+            <option value="">Select an answer</option>
+            <option value="yes">Yes — qualifying laboratory criterion documented</option>
+            <option value="no">No</option>
+            <option value="unknown">Not available / Not yet reviewed</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="immunocompromised">5. Is the patient immunocompromised?</label>
+        <select id="immunocompromised">
+            <option value="">Select an answer</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+        </select>
+    </div>
+
+    <button type="button" id="evaluatePathway">
+        Evaluate Screening
+    </button>
+
+    <button type="button" id="resetPathway" class="secondary-button">
+        Clear Answers
+    </button>
+
+    <div id="pathwayResult" class="pathway-result" aria-live="polite">
+        <h3>Screening Result</h3>
+        <p>Complete the fields and select Evaluate Screening.</p>
+    </div>
+
+</section>
+
+
+<section class="form-section" id="pediatric-interactive">
+
+    <h2>Figure 2: Pediatric Pneumonia Pathway</h2>
+
+    <p>
+        Select the patient's age group and document the applicable
+        imaging and clinical findings.
+    </p>
+
+    <div class="form-group">
+        <label for="pediatricAge">Patient Age Group</label>
+        <select id="pediatricAge">
+            <option value="">Select age group</option>
+            <option value="infant">Infant: 1 year old or younger</option>
+            <option value="child">Child: Older than 1 year up to 12 years</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="pediatricImaging">Imaging Evidence</label>
+        <select id="pediatricImaging">
+            <option value="">Select finding</option>
+            <option value="yes">Imaging requirement met</option>
+            <option value="no">Imaging requirement not met</option>
+            <option value="unknown">Not yet reviewed</option>
+        </select>
+    </div>
+
+    <div id="infantCriteria" class="age-criteria" hidden>
+
+        <h3>Infant Criteria (≤ 1 year)</h3>
+
+        <p><strong>Required:</strong> Worsening gas exchange</p>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="gas">
+            Worsening gas exchange (oxygen desaturation,
+            increased oxygen requirements, or increased ventilator demand)
+        </label>
+
+        <p><strong>AND at least THREE of the following:</strong></p>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="temperature">
+            Temperature instability
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="wbc">
+            Leukopenia (≤ 4,000 WBC/mm³) or leukocytosis
+            (≥ 15,000 WBC/mm³) and left shift (≥ 10% band forms)
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="secretions">
+            New or purulent sputum, change in sputum character,
+            increased respiratory secretions, or increased suctioning
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="breathing">
+            Apnea, tachypnea, nasal flaring with chest wall retraction,
+            or nasal flaring with grunting
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="sounds">
+            Wheezing, rales, or rhonchi
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="cough">
+            Cough
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="infant" value="heart">
+            Bradycardia (less than 100 beats/min) or tachycardia
+            (greater than 170 beats/min)
+        </label>
+
+    </div>
+
+    <div id="childCriteria" class="age-criteria" hidden>
+
+        <h3>Child Criteria (> 1 year to ≤ 12 years)</h3>
+
+        <p><strong>At least THREE of the following:</strong></p>
+
+        <label class="check-option">
+            <input type="checkbox" name="child" value="temperature">
+            Fever (> 38°C) or hypothermia (< 36°C)
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="child" value="wbc">
+            Leukopenia (≤ 4,000 WBC/mm³) or leukocytosis
+            (≥ 15,000 WBC/mm³)
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="child" value="secretions">
+            New or purulent sputum, change in sputum character,
+            increased respiratory secretions, or increased suctioning
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="child" value="breathing">
+            Dyspnea, apnea, tachypnea, or new onset or worsening cough
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="child" value="sounds">
+            Rales or bronchial breath sounds
+        </label>
+
+        <label class="check-option">
+            <input type="checkbox" name="child" value="gas">
+            Worsening gas exchange (oxygen desaturation,
+            increased oxygen requirements, or increased ventilator demand)
+        </label>
+
+    </div>
+
+    <button type="button" id="evaluatePediatric">
+        Evaluate Pediatric Screening
+    </button>
+
+    <button type="button" id="resetPediatric" class="secondary-button">
+        Clear Answers
+    </button>
+
+    <div id="pediatricResult" class="pathway-result" aria-live="polite">
+        <h3>Screening Result</h3>
+        <p>Select the patient's age group to begin.</p>
+    </div>
+
+</section>
+
+
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

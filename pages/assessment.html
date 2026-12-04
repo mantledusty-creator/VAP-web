@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Assessment | VAP Care Pathway</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <img src="../images/auplogo-transparent.png" alt="School Logo">
+            
+            <div class="brand-text">
+                <h2>VAP Care Pathway</h2>
+                <p>Clinical Learning System</p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="home-button">
+           🏠 Home
+        </a>
+
+    </header>
+    <main class = "content">
+        <h1>Clinical Assessment</h1>
+        <p>Assess the patient's respiratory condition and clinical findings.</p>
+        
+        <form id="assessmentForm">
+            <section class="form-section">
+                <h2>1. Vital Signs</h2>
+
+                <div class = "form-group">
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" id="temperature" step="0.1" placeholder="Enter temperature" required>
+                </div>
+
+                <div class="form-group">
+    <label for="systolic">Systolic Blood Pressure (mmHg)</label>
+    <input
+        type="number"
+        id="systolic"
+        placeholder="e.g. 120"
+        min="1"
+    >
+</div>
+
+<div class="form-group">
+    <label for="diastolic">Diastolic Blood Pressure (mmHg)</label>
+    <input
+        type="number"
+        id="diastolic"
+        placeholder="e.g. 80"
+        min="1"
+    >
+</div>
+
+                <div class = "form-group">
+                    <label for="heartRate">Heart Rate (bpm)</label>
+                    <input type="number" id="heartRate" placeholder="Enter heart rate" required>
+                </div>
+
+                <div class = "form-group">
+                    <label for="respiratoryRate">Respiratory Rate (breaths/min)</label>
+                    <input type="number" id="respiratoryRate" placeholder="Enter respiratory rate" required>
+                </div>
+
+                <div class = "form-group">
+                    <label for="oxygenSaturation">Oxygen Saturation (%)</label>
+                    <input type="number" id="oxygenSaturation" placeholder="Enter oxygen saturation" required>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>2. Respiratory Assessment</h2>
+                <div class = "form-group">
+                    <label for="breathSounds">Breath Sounds</label>
+                    <select id="breathSounds" required>
+                        <option value="">Select breath sounds</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Crackles">Crackles</option>
+                        <option value="Wheezing">Wheezing</option>
+                        <option value="Diminished">Diminished</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="secretions">Respiratory Secretions</label>
+                    <select id="secretions">
+                        <option value="">Select Finding</option>
+                        <option>None observed</option>
+                        <option>Increased secretions</option>
+                        <option value="">Purulent secretions</option>
+                        <option value="">Thick secretions</option>
+                        <option value="">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="oxygenation">Oxygenation Status</label>
+                    <select name="" id="oxygenation">
+                        <option value="">Select Status</option>
+                        <option value="">Stable</option>
+                        <option value="">Worsening oxygenation</option>
+                        <option value="">Increased oxygen requirement</option>
+                        <option value="">Increased ventilator support</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>3. Clinical Signs and Symptoms</h2>
+
+                <div class="form-group">
+                    <label>Observed Findings</label>
+
+                    <label><input type="checkbox" name="findings" value="Fever">Fever</label>
+                    <label><input type="checkbox" name="findings" value="Cough">Cough</label>
+                    <label><input type="checkbox" name="findings" value="Leukocytosis"> Leukocytosis</label>
+                    <label><input type="checkbox" name="findings" value="Leukopenia"> Leukopenia</label>
+                    <label><input type="checkbox" name="findings" value="Worsening respiratory status"> Worsening respiratory status</label>
+                    <label><input type="checkbox" name="findings" value="None observed"> None observed</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="otherFindings">Other Clinical Observations</label>
+                    <textarea id="otherFindings"
+                        placeholder="Document additional assessment findings..."></textarea>
+                </div>
+            </section>
+
+            <button type="submit" class="save-assessment-btn">
+    Save Assessment
+</button>
+        
+        </form>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+</html>

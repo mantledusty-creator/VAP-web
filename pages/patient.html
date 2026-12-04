@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Profile | VAP Care Pathway</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <img src="../images/auplogo-transparent.png" alt="School Logo">
+            
+            <div class="brand-text">
+                <h2>VAP Care Pathway</h2>
+                <p>Clinical Learning System</p>
+            </div>
+        </div>
+
+        <a href="../index.html" class="home-button">
+           🏠 Home
+        </a>
+
+    </header>
+    <main class="content">
+        <h1>Patient Profile</h1>
+        <p>Enter the patient's demographic and ventilation information.</p>
+
+        <form id="patientForm">
+            <section class="form-section">
+                <h2>1. Patient Information</h2>
+
+                <div class="form-group">
+                    <label for="patientName">Patient Name</label>
+                    <input type="text" id="patientName" placeholder="Enter Patient Name (surname, first, MI)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" min="0" step="any"
+       placeholder="Enter age in years">
+                </div>
+
+                <div class="form-group">
+                    <label for="sex">Sex</label>
+                    <select id="sex" required>
+                        <option value="">Select sex</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="admissionDate">Date of Admission</label>
+                    <input type="date" id="admissionDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="unit">Patient Location</label>
+                    <select id="unit" required>
+                        <option value="">Select location</option>
+                        <option value="Adult ICU">Adult ICU</option>
+                        <option value="Pediatric ICU">Pediatric ICU</option>
+                        <option value="Other Inpatient Unit">Other Inpatient Unit</option>
+                        <option value="Neonatal ICU">Neonatal ICU</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>2. Mechanical Ventilation Information</h2>
+
+                <div class="form-group">
+                    <label for="intubationDate">Date of Intubation</label>
+                    <input type="date" id="intubationDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="ventStart">Date Mechanical Ventilation Started</label>
+                    <input type="date" id="ventStart">
+                </div>
+
+                <div class="form-group">
+                    <label for="airway">Artificial Airway</label>
+                    <select id="airway">
+                        <option value="">Select Airway</option>
+                        <option value="Endotracheal">Endotracheal Tube (ETT)</option>
+                        <option value="Tracheostomy">Tracheostomy Tube</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ventMode">Ventilator Mode</label>
+                    <input type="text" id="ventMode" placeholder="e.g. SIMV, AC, or CPAP">
+                </div>
+
+                <div class="form-group">
+                    <label for="ventReason">Reason for Mechanical Ventilation</label>
+                    <textarea id="ventReason" placeholder="Enter reason for ventilation"></textarea>
+                </div>
+            </section>
+
+            <button type="submit">Save Patient Information</button>
+        </form>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+</html>
